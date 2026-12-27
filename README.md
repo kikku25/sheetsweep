@@ -2,13 +2,13 @@
 
 Local-only CSV & Excel quick-cleaner that flags duplicate rows, mixed date formats, trailing and invisible whitespace, empty columns and rows, and formula-injection risks — with one-click cleaning directly in your browser.
 
-[![CI](https://github.com/kikku25/sheetsweep/actions/workflows/ci.yml/badge.svg)](https://github.com/kikku25/sheetsweep/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/kikku25/sheetsweep/actions/workflows/codeql.yml/badge.svg)](https://github.com/kikku25/sheetsweep/actions/workflows/codeql.yml)
-[![Pages](https://github.com/kikku25/sheetsweep/actions/workflows/pages.yml/badge.svg)](https://kikku25.github.io/sheetsweep/)
+[![CI](https://github.com/kikku25/Sheet-Sweep/actions/workflows/ci.yml/badge.svg)](https://github.com/kikku25/Sheet-Sweep/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/kikku25/Sheet-Sweep/actions/workflows/codeql.yml/badge.svg)](https://github.com/kikku25/Sheet-Sweep/actions/workflows/codeql.yml)
+[![Pages](https://github.com/kikku25/Sheet-Sweep/actions/workflows/pages.yml/badge.svg)](https://kikku25.github.io/Sheet-Sweep/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](tsconfig.json)
 
-**Live Demo:** [https://kikku25.github.io/sheetsweep/](https://kikku25.github.io/sheetsweep/)
+**Live Demo:** [https://kikku25.github.io/Sheet-Sweep/](https://kikku25.github.io/Sheet-Sweep/)
 
 ## What It Catches & Cleans
 
