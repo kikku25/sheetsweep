@@ -5,13 +5,13 @@
   "type": "module",
   "license": "MIT",
   "author": "kikku25",
-  "homepage": "https://kikku25.github.io/Sheet-Sweep/",
+  "homepage": "https://kikku25.github.io/sheetsweep/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kikku25/Sheet-Sweep.git"
+    "url": "https://github.com/kikku25/sheetsweep.git"
   },
   "bugs": {
-    "url": "https://github.com/kikku25/Sheet-Sweep/issues"
+    "url": "https://github.com/kikku25/sheetsweep/issues"
   },
   "keywords": [
     "csv",

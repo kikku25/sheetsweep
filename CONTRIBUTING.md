@@ -10,8 +10,8 @@ Thanks for contributing to SheetSweep! Keep every change focused, tested, and fa
 ## Setup
 
 ```bash
-git clone https://github.com/kikku25/Sheet-Sweep.git
-cd Sheet-Sweep
+git clone https://github.com/kikku25/sheetsweep.git
+cd sheetsweep
 npm ci
 ```
 
