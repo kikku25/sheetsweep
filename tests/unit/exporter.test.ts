@@ -111,6 +111,39 @@ describe('serializeCleanedToXlsx', () => {
     const wb = XLSX.read(bytes, { type: 'array', cellNF: true });
     expect(wb.SheetNames).toEqual(['Empty']);
   });
+
+  it('writes DEFLATE-compressed XLSX and omits blank cells to keep output compact', () => {
+    const rows = Array.from({ length: 400 }, (_, i) => [
+      `ORD-${1000 + i}`,
+      `Customer ${i % 25}`,
+      '2026-10-14',
+      i % 2 === 0 ? 'Paid' : 'Pending',
+      '',
+    ]);
+    const cleaned = makeCleaned(['ID', 'Customer', 'Date', 'Status', 'Notes'], rows);
+    const bytes = serializeCleanedToXlsx(cleaned, 'Orders');
+
+    // Compare against an uncompressed workbook built from the same sheet data.
+    const rawWb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(
+      rawWb,
+      XLSX.utils.aoa_to_sheet([
+        ['ID', 'Customer', 'Date', 'Status', 'Notes'],
+        ...rows.map((r) => [...r]),
+      ]),
+      'Orders',
+    );
+    const uncompressed = new Uint8Array(
+      XLSX.write(rawWb, { type: 'array', bookType: 'xlsx', compression: false }) as ArrayBuffer,
+    );
+
+    expect(bytes.byteLength).toBeLessThan(uncompressed.byteLength / 2);
+
+    const parsed = XLSX.read(bytes, { type: 'array' });
+    const ws = parsed.Sheets['Orders']!;
+    expect(ws['E2']).toBeUndefined();
+    expect((ws['A2'] as XLSX.CellObject).v).toBe('ORD-1000');
+  });
 });
 
 describe('buildExportBlob', () => {

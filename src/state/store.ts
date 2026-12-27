@@ -119,10 +119,17 @@ export class AppStore {
   }
 
   public loadWorkbook(workbook: ParsedWorkbook): void {
+    // Match default export format to the source file so compressed Excel files don't silently expand to CSV.
+    const defaultFormat =
+      workbook.format === 'tsv' ? 'tsv' : workbook.format === 'csv' ? 'csv' : 'xlsx';
     this.commit(
       {
         workbook,
         options: DEFAULT_CLEAN_OPTIONS,
+        exportOptions: {
+          ...this.state.exportOptions,
+          format: defaultFormat,
+        },
         viewMode: 'inspect',
         filter: 'all',
         searchQuery: '',

@@ -53,6 +53,10 @@ export function serializeCleanedToXlsx(result: CleanedResult, sheetName?: string
         continue;
       }
       const value = data[r]?.[c] ?? '';
+      if (value === '') {
+        delete ws[addr];
+        continue;
+      }
       // Force string cell type and drop any formula metadata so spreadsheet values stay literal text.
       cell.t = 's';
       cell.v = value;
@@ -81,7 +85,12 @@ export function serializeCleanedToXlsx(result: CleanedResult, sheetName?: string
 
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, sanitizeSheetName(sheetName ?? 'Cleaned'));
-  const output = XLSX.write(wb, { type: 'array', bookType: 'xlsx' }) as ArrayBuffer;
+  // Enable DEFLATE zip compression so exported .xlsx files match Excel's native file size.
+  const output = XLSX.write(wb, {
+    type: 'array',
+    bookType: 'xlsx',
+    compression: true,
+  }) as ArrayBuffer;
   return new Uint8Array(output);
 }
 
