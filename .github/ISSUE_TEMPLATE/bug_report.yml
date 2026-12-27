@@ -1,0 +1,60 @@
+name: Bug report
+description: Report a parsing, analysis, cleaning, export, or UI bug in SheetSweep.
+title: '[Bug]: '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! SheetSweep runs 100% locally in your browser — please do **not** attach confidential or personal spreadsheets. Share a minimal synthetic example instead.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior and what you expected instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Provide clear steps or a tiny synthetic CSV/TSV snippet.
+      placeholder: |
+        1. Load file / sample data
+        2. Toggle option ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: format
+    attributes:
+      label: Input file format
+      options:
+        - CSV
+        - TSV
+        - XLSX
+        - XLS
+        - XLSM
+        - ODS
+        - Built-in sample data
+        - N/A
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: e.g., Chrome 132 / Windows 11, Safari 18 / macOS 15
+    validations:
+      required: true
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Console output or screenshots
+      description: Optional error details (ensure no sensitive data is visible).
+      render: shell

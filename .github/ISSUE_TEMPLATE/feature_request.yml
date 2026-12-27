@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest a new cleaning rule, inspection filter, export option, or UX improvement.
+title: '[Feature]: '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the messy-spreadsheet workflow or friction you ran into.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior, option, or UI change you would like to see.
+    validations:
+      required: true
+
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Local-only / privacy impact
+      description: Confirm this fits SheetSweep's zero-upload, browser-only architecture.
+      placeholder: Works entirely client-side with no network requests or external storage.
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Optional workarounds or alternative designs you considered.
